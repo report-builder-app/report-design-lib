@@ -18,6 +18,11 @@ class SubreportBuilder {
         this
     }
 
+    SubreportBuilder expression(String expr) {
+        element.expression = expr
+        this
+    }
+
     SubreportBuilder lazy(Closure<Report> supplier) {
         element.reportSupplier = supplier
         this

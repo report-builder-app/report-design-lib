@@ -29,11 +29,19 @@ class DataSourceRegistry {
     }
 
     static ReportDataSource create(DataSourceConfig cfg, Map<String, Object> params) {
+        // Если указан include — резолвим и используем его вместо текущего
+        if (cfg.include) {
+            cfg = DataSourceIncludeResolvers.resolve(cfg.include)
+        }
+
         def p = providers[cfg.providerName]
-        if (!p) throw new IllegalStateException("No provider for '${cfg.providerName}'")
-        if (!p.configType.isInstance(cfg))
+        if (!p) {
+            throw new IllegalStateException("No provider for '${cfg.providerName}'")
+        }
+        if (!p.configType.isInstance(cfg)) {
             throw new IllegalArgumentException(
                     "Provider '${p.name}' expects ${p.configType.simpleName}, got ${cfg.class.simpleName}")
+        }
         p.create(cfg, params)
     }
 

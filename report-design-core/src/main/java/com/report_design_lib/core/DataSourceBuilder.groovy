@@ -8,6 +8,14 @@ import com.report_design_lib.interfaces.DataSourceConfig
 class DataSourceBuilder {
     private DataSourceConfig result
 
+    // Новый метод: include 'path/to/adapter.xml'
+    void include(String path) {
+        // Создаём «пустой» конфиг, у которого будет только include
+        def cfg = new CustomConfig()
+        cfg.include = path
+        result = cfg
+    }
+
     void sql(@DelegatesTo(SqlConfigBuilder) Closure cl) {
         def c = new SqlConfig()
         def b = new SqlConfigBuilder(cfg: c)

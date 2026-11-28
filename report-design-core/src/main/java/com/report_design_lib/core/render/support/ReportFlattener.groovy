@@ -151,21 +151,27 @@ class ReportFlattener {
     }
 
     // ---------- подотчёт ----------
-
     private static List<Row> expandSubreport(SubreportElement sr, Map data, Map params) {
         def sub = sr.resolveReport()
+
         def subParams = new LinkedHashMap(params)
-        subParams.putAll(sr.parameters ?: [:])
+        sr.parameters.each { k, v ->
+            subParams[k] = resolveParameterValue(v, data, params)
+        }
         if (sr.inheritData && data) {
-            // Пробрасываем поля текущей строки как параметры подотчёта
             data.each { k, v ->
                 if (!k.toString().startsWith('_')) subParams[k] = v
             }
         }
 
-        // subreport может иметь свой datasource, либо explicitDs = null →
-        // doFlatten внутри flatten() сам создаст его через DataSourceRegistry
         return flatten(sub, subParams, null)
+    }
+
+    private static Object resolveParameterValue(Object value, Map data, Map params) {
+        if (value instanceof String && value.startsWith('$')) {
+            return resolveExpression(value as String, data, params)
+        }
+        return value
     }
 
     // ---------- параметры ----------

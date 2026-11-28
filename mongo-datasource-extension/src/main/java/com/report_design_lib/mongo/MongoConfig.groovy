@@ -8,4 +8,7 @@ class MongoConfig implements DataSourceConfig {
     String collection
     String filterJson = '{}'
     String getProviderName() { 'mongodb' }
+
+    String getInclude()      { include }
+    void setInclude(String v){ include = v }
 }

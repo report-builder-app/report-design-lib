@@ -6,7 +6,7 @@
     <parent>
         <groupId>com.report_design</groupId>
         <artifactId>report-design-lib</artifactId>
-        <version>0.1.2</version>
+        <version>0.1.3</version>
     </parent>
 
     <artifactId>report-design-dynamicreports</artifactId>
